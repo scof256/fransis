@@ -27,6 +27,12 @@ export default function DataCollectionForm() {
   });
 
   const { handleSubmit, trigger, reset } = methods;
+  const scenario = methods.watch("scenario");
+  const s1_1_1 = methods.watch("s1_1_1");
+  const shouldSubmitFromAssessment =
+    currentStep === 4 &&
+    scenario === "1" &&
+    (s1_1_1 === "No" || s1_1_1 === "Could not determine");
 
   const nextStep = async () => {
     let fieldsToValidate: string[] = [];
@@ -50,7 +56,7 @@ export default function DataCollectionForm() {
     window.scrollTo(0, 0);
   };
 
-  const onSubmit = async (data: any) => {
+  const submitData = async (data: any) => {
     setIsSubmitting(true);
     try {
       const getCircularReplacer = () => {
@@ -122,7 +128,7 @@ export default function DataCollectionForm() {
       </section>
       
       <FormProvider {...methods}>
-        <form onSubmit={handleSubmit(onSubmit)}>
+        <form onSubmit={(e) => e.preventDefault()}>
           
           <div className="min-h-[400px]">
             {currentStep === 1 && <BasicInfoStep />}
@@ -144,7 +150,7 @@ export default function DataCollectionForm() {
               <span className="font-manrope font-bold text-[10px] tracking-widest mt-1 uppercase">Previous</span>
             </button>
             
-            {currentStep < STEPS.length ? (
+            {currentStep < STEPS.length && !shouldSubmitFromAssessment ? (
               <button
                 type="button"
                 onClick={nextStep}
@@ -155,7 +161,8 @@ export default function DataCollectionForm() {
               </button>
             ) : (
               <button
-                type="submit"
+                type="button"
+                onClick={handleSubmit(submitData)}
                 disabled={isSubmitting}
                 className="flex flex-col items-center justify-center bg-gradient-to-br from-[#00E5FF] to-[#00b8cc] text-[#041329] rounded-xl px-12 py-2 shadow-[0_0_15px_rgba(0,229,255,0.4)] hover:opacity-90 transition-all active:scale-98 active:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed"
               >

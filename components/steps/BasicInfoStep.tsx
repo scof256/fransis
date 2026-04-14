@@ -22,7 +22,7 @@ export function BasicInfoStep() {
               type="text" 
               {...register("interviewerCode", { required: true })} 
               className="w-full bg-transparent border-none p-0 text-xl font-bold text-primary placeholder:text-outline-variant focus:ring-0" 
-              placeholder="Enter identification string" 
+              placeholder="e.g. INT-001" 
             />
           </div>
         </div>
@@ -35,7 +35,7 @@ export function BasicInfoStep() {
               type="text" 
               {...register("outletId", { required: true })} 
               className="w-full bg-transparent border-none p-0 text-xl font-bold text-primary placeholder:text-outline-variant focus:ring-0" 
-              placeholder="STATION-COORD-99" 
+              placeholder="e.g. OUTLET-001" 
             />
           </div>
         </div>
@@ -105,7 +105,7 @@ export function BasicInfoStep() {
             disabled={!county} 
             className="w-full bg-transparent border-none p-0 text-lg font-bold text-primary focus:ring-0 appearance-none disabled:opacity-50"
           >
-            <option value="" className="bg-surface-container-high text-on-surface-variant">Select Sub-sector</option>
+            <option value="" className="bg-surface-container-high text-on-surface-variant">Select Sub-county</option>
             {subCounties.map(sc => <option key={sc} value={sc} className="bg-surface-container-high">{sc}</option>)}
           </select>
         </div>

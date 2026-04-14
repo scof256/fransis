@@ -2,7 +2,8 @@ import { NextResponse } from 'next/server';
 import fs from 'fs/promises';
 import path from 'path';
 
-const dataFilePath = path.join(process.cwd(), 'data.json');
+const dataDirectory = process.env.VERCEL ? '/tmp' : process.cwd();
+const dataFilePath = path.join(dataDirectory, 'data.json');
 
 export async function GET() {
   try {

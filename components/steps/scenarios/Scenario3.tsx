@@ -5,6 +5,8 @@ export function Scenario3() {
 
   const s3_3_1 = watch("s3_3_1");
   const s3_3_9 = watch("s3_3_9");
+  const s3_3_2_a = watch("s3_3_2_a");
+  const s3_3_2_b = watch("s3_3_2_b");
   const continueScenarioAfterStockCheck = s3_3_1 === 'Yes';
   const stopScenarioAfterStockCheck = s3_3_1 === 'No' || s3_3_1 === 'Could not determine';
 
@@ -56,6 +58,7 @@ export function Scenario3() {
               </div>
             </div>
 
+            {s3_3_2_a && (
             <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
               <label className="block font-bold text-primary mb-4">3.2 Was the provider willing to dispense the prescription?</label>
               <div className="flex gap-4">
@@ -67,6 +70,7 @@ export function Scenario3() {
                 ))}
               </div>
             </div>
+            )}
 
             <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
               <label className="block font-bold text-primary mb-4">3.3 How was willingness to dispense the prescribed medicine judged?</label>

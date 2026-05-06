@@ -6,6 +6,8 @@ export function Scenario2() {
   const s2_2_1 = watch("s2_2_1");
   const s2_2_5 = watch("s2_2_5");
   const s2_2_14 = watch("s2_2_14");
+  const s2_2_2 = watch("s2_2_2");
+  const s2_2_4 = watch("s2_2_4");
   const continueScenarioAfterStockCheck = s2_2_1 === 'Yes';
   const stopScenarioAfterStockCheck = s2_2_1 === 'No' || s2_2_1 === 'Could not determine';
 
@@ -59,6 +61,7 @@ export function Scenario2() {
               </div>
             </div>
 
+            {s2_2_2 && (
             <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
               <label className="block font-bold text-primary mb-4">2.3 Before deciding whether to dispense, did the provider ask any assessment question(s)? (Multiple responses allowed)</label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -82,7 +85,9 @@ export function Scenario2() {
                 ))}
               </div>
             </div>
+            )}
 
+            {s2_2_2 && (
             <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
               <label className="block font-bold text-primary mb-4">2.4. What was the provider&apos;s willingness to dispense the medicine?</label>
               <div className="flex flex-wrap gap-4">
@@ -94,7 +99,9 @@ export function Scenario2() {
                 ))}
               </div>
             </div>
+            )}
 
+            {s2_2_4 && (
             <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
               <label className="block font-bold text-primary mb-4">2.5. Did the provider refuse ACT dispensing and direct the client to testing before treatment?</label>
               <div className="flex gap-4">
@@ -106,8 +113,9 @@ export function Scenario2() {
                 ))}
               </div>
             </div>
+            )}
 
-            {s2_2_5 !== 'Yes' && (
+            {s2_2_5 && s2_2_5 !== 'Yes' && (
               <>
                 <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
                   <label className="block font-bold text-primary mb-4">2.6. If ACT was dispensed, did the provider require the child to be brought for physical review before dispensing?</label>

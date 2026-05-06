@@ -1,7 +1,7 @@
 import { useFormContext } from "react-hook-form";
 
 export function OutletDetailsStep() {
-  const { register, watch, setValue } = useFormContext();
+  const { register, watch } = useFormContext();
   
   const settingType = watch("settingType");
   const premiseType = watch("premiseType");
@@ -70,12 +70,13 @@ export function OutletDetailsStep() {
               <p className="text-xs text-on-surface-variant">Exterior signage verified</p>
             </div>
           </div>
-          <div 
-            className="w-12 h-6 bg-surface-container-highest rounded-full relative flex items-center px-1 cursor-pointer"
-            onClick={() => setValue("facilityNameVisible", facilityNameVisible === 'Yes' ? 'No' : 'Yes')}
-          >
-            <input type="hidden" {...register("facilityNameVisible")} />
-            <div className={`w-4 h-4 rounded-full transform transition-transform ${facilityNameVisible === 'Yes' ? 'bg-secondary translate-x-6' : 'bg-outline'}`}></div>
+          <div className="flex gap-2">
+            {["Yes", "No"].map((option) => (
+              <label key={option} className="group cursor-pointer">
+                <input type="radio" value={option} {...register("facilityNameVisible")} className="hidden" />
+                <span className="px-3 py-1.5 rounded-lg text-xs font-bold bg-surface-container-highest text-on-surface-variant border border-transparent group-has-[:checked]:bg-gradient-to-br group-has-[:checked]:from-[#00E5FF] group-has-[:checked]:to-[#00b8cc] group-has-[:checked]:text-[#041329]">{option}</span>
+              </label>
+            ))}
           </div>
         </div>
 
@@ -89,12 +90,13 @@ export function OutletDetailsStep() {
               <p className="text-xs text-on-surface-variant">Regulatory certificate present</p>
             </div>
           </div>
-          <div 
-            className="w-12 h-6 bg-surface-container-highest rounded-full relative flex items-center px-1 cursor-pointer"
-            onClick={() => setValue("licenceDisplayed", licenceDisplayed === 'Yes' ? 'No' : 'Yes')}
-          >
-            <input type="hidden" {...register("licenceDisplayed")} />
-            <div className={`w-4 h-4 rounded-full transform transition-transform ${licenceDisplayed === 'Yes' ? 'bg-secondary translate-x-6' : 'bg-outline'}`}></div>
+          <div className="flex gap-2">
+            {["Yes", "No"].map((option) => (
+              <label key={option} className="group cursor-pointer">
+                <input type="radio" value={option} {...register("licenceDisplayed")} className="hidden" />
+                <span className="px-3 py-1.5 rounded-lg text-xs font-bold bg-surface-container-highest text-on-surface-variant border border-transparent group-has-[:checked]:bg-gradient-to-br group-has-[:checked]:from-[#00E5FF] group-has-[:checked]:to-[#00b8cc] group-has-[:checked]:text-[#041329]">{option}</span>
+              </label>
+            ))}
           </div>
         </div>
       </section>

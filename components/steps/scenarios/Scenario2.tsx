@@ -6,6 +6,8 @@ export function Scenario2() {
   const s2_2_1 = watch("s2_2_1");
   const s2_2_5 = watch("s2_2_5");
   const s2_2_14 = watch("s2_2_14");
+  const continueScenarioAfterStockCheck = s2_2_1 === 'Yes';
+  const stopScenarioAfterStockCheck = s2_2_1 === 'No' || s2_2_1 === 'Could not determine';
 
   return (
     <div className="space-y-8 bg-surface-container-lowest/50 p-8 rounded-[2rem] border border-white/5">
@@ -32,7 +34,15 @@ export function Scenario2() {
           </div>
         </div>
 
-        {s2_2_1 !== 'No' && (
+        {stopScenarioAfterStockCheck && (
+          <div className="bg-warning-container/20 p-4 rounded-xl border border-warning/30">
+            <p className="text-sm font-semibold text-warning">
+              Scenario 2 ends here because ACT stock was not confirmed at the outlet.
+            </p>
+          </div>
+        )}
+
+        {continueScenarioAfterStockCheck && (
           <>
             <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
               <label className="block font-bold text-primary mb-4">2.2. At what level was the provider first willing to supply ACT?</label>

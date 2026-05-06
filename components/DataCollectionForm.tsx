@@ -29,10 +29,13 @@ export default function DataCollectionForm() {
   const { handleSubmit, trigger, reset } = methods;
   const scenario = methods.watch("scenario");
   const s1_1_1 = methods.watch("s1_1_1");
+  const s2_2_1 = methods.watch("s2_2_1");
+  const s3_3_1 = methods.watch("s3_3_1");
   const shouldSubmitFromAssessment =
     currentStep === 4 &&
-    scenario === "1" &&
-    (s1_1_1 === "No" || s1_1_1 === "Could not determine");
+    ((scenario === "1" && (s1_1_1 === "No" || s1_1_1 === "Could not determine")) ||
+      (scenario === "2" && (s2_2_1 === "No" || s2_2_1 === "Could not determine")) ||
+      (scenario === "3" && (s3_3_1 === "No" || s3_3_1 === "Could not determine")));
 
   const nextStep = async () => {
     let fieldsToValidate: string[] = [];

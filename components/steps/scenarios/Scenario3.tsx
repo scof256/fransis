@@ -5,6 +5,8 @@ export function Scenario3() {
 
   const s3_3_1 = watch("s3_3_1");
   const s3_3_9 = watch("s3_3_9");
+  const continueScenarioAfterStockCheck = s3_3_1 === "Yes";
+  const stopScenarioAfterStockCheck = s3_3_1 === "No" || s3_3_1 === "Could not determine";
 
   return (
     <div className="space-y-8 bg-surface-container-lowest/50 p-8 rounded-[2rem] border border-white/5">
@@ -32,7 +34,15 @@ export function Scenario3() {
           </div>
         </div>
 
-        {s3_3_1 !== 'No' && (
+        {stopScenarioAfterStockCheck && (
+          <div className="bg-warning-container/20 p-4 rounded-xl border border-warning/30">
+            <p className="text-sm font-semibold text-warning">
+              Scenario 3 ends here because ACT stock was not confirmed at the outlet.
+            </p>
+          </div>
+        )}
+
+        {continueScenarioAfterStockCheck && (
           <>
             <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
               <label className="block font-bold text-primary mb-4">3.2 Did the provider confirm or inspect the prescription?</label>

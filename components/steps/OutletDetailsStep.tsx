@@ -1,7 +1,7 @@
 import { useFormContext } from "react-hook-form";
 
 export function OutletDetailsStep() {
-  const { register, watch, setValue } = useFormContext();
+  const { register, watch } = useFormContext();
   
   const settingType = watch("settingType");
   const premiseType = watch("premiseType");
@@ -58,7 +58,7 @@ export function OutletDetailsStep() {
         </div>
       </section>
 
-      {/* Verification Toggles: Glassmorphism Cards */}
+      {/* Verification Questions */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className={`flex items-center justify-between p-6 rounded-2xl bg-surface-container-low border-b-2 ${facilityNameVisible === 'Yes' ? 'border-secondary/20' : 'border-outline-variant/20'}`}>
           <div className="flex items-center gap-4">
@@ -70,12 +70,20 @@ export function OutletDetailsStep() {
               <p className="text-xs text-on-surface-variant">Exterior signage verified</p>
             </div>
           </div>
-          <div 
-            className="w-12 h-6 bg-surface-container-highest rounded-full relative flex items-center px-1 cursor-pointer"
-            onClick={() => setValue("facilityNameVisible", facilityNameVisible === 'Yes' ? 'No' : 'Yes')}
-          >
-            <input type="hidden" {...register("facilityNameVisible")} />
-            <div className={`w-4 h-4 rounded-full transform transition-transform ${facilityNameVisible === 'Yes' ? 'bg-secondary translate-x-6' : 'bg-outline'}`}></div>
+          <div className="flex gap-2">
+            {['Yes', 'No'].map((option) => (
+              <label
+                key={option}
+                className={`px-3 py-1 rounded-lg text-sm font-bold cursor-pointer border transition-colors ${
+                  facilityNameVisible === option
+                    ? 'bg-secondary text-[#041329] border-transparent'
+                    : 'bg-surface-container-highest text-on-surface-variant border-outline-variant'
+                }`}
+              >
+                <input type="radio" value={option} {...register("facilityNameVisible")} className="hidden" />
+                {option}
+              </label>
+            ))}
           </div>
         </div>
 
@@ -89,12 +97,20 @@ export function OutletDetailsStep() {
               <p className="text-xs text-on-surface-variant">Regulatory certificate present</p>
             </div>
           </div>
-          <div 
-            className="w-12 h-6 bg-surface-container-highest rounded-full relative flex items-center px-1 cursor-pointer"
-            onClick={() => setValue("licenceDisplayed", licenceDisplayed === 'Yes' ? 'No' : 'Yes')}
-          >
-            <input type="hidden" {...register("licenceDisplayed")} />
-            <div className={`w-4 h-4 rounded-full transform transition-transform ${licenceDisplayed === 'Yes' ? 'bg-secondary translate-x-6' : 'bg-outline'}`}></div>
+          <div className="flex gap-2">
+            {['Yes', 'No'].map((option) => (
+              <label
+                key={option}
+                className={`px-3 py-1 rounded-lg text-sm font-bold cursor-pointer border transition-colors ${
+                  licenceDisplayed === option
+                    ? 'bg-secondary text-[#041329] border-transparent'
+                    : 'bg-surface-container-highest text-on-surface-variant border-outline-variant'
+                }`}
+              >
+                <input type="radio" value={option} {...register("licenceDisplayed")} className="hidden" />
+                {option}
+              </label>
+            ))}
           </div>
         </div>
       </section>

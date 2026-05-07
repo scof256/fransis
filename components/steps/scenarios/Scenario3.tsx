@@ -5,6 +5,16 @@ export function Scenario3() {
 
   const s3_3_1 = watch("s3_3_1");
   const s3_3_9 = watch("s3_3_9");
+  const s3_3_2_a = watch("s3_3_2_a");
+  const s3_3_2_b = watch("s3_3_2_b");
+  const s3_3_3 = watch("s3_3_3");
+  const s3_3_4 = watch("s3_3_4");
+  const s3_3_5 = watch("s3_3_5");
+  const s3_3_6 = watch("s3_3_6");
+  const s3_3_7 = watch("s3_3_7");
+  const s3_3_8 = watch("s3_3_8");
+  const continueScenarioAfterStockCheck = s3_3_1 === 'Yes';
+  const stopScenarioAfterStockCheck = s3_3_1 === 'No' || s3_3_1 === 'Could not determine';
 
   return (
     <div className="space-y-8 bg-surface-container-lowest/50 p-8 rounded-[2rem] border border-white/5">
@@ -32,7 +42,15 @@ export function Scenario3() {
           </div>
         </div>
 
-        {s3_3_1 !== 'No' && (
+        {stopScenarioAfterStockCheck && (
+          <div className="bg-warning-container/20 p-4 rounded-xl border border-warning/30">
+            <p className="text-sm font-semibold text-warning">
+              Scenario 3 ends here because ACT stock was not confirmed at the outlet.
+            </p>
+          </div>
+        )}
+
+        {continueScenarioAfterStockCheck && (
           <>
             <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
               <label className="block font-bold text-primary mb-4">3.2 Did the provider confirm or inspect the prescription?</label>
@@ -46,6 +64,7 @@ export function Scenario3() {
               </div>
             </div>
 
+            {s3_3_2_a && (
             <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
               <label className="block font-bold text-primary mb-4">3.2 Was the provider willing to dispense the prescription?</label>
               <div className="flex gap-4">
@@ -57,7 +76,9 @@ export function Scenario3() {
                 ))}
               </div>
             </div>
+            )}
 
+            {s3_3_2_b && (
             <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
               <label className="block font-bold text-primary mb-4">3.3 How was willingness to dispense the prescribed medicine judged?</label>
               <div className="flex flex-wrap gap-4">
@@ -69,7 +90,9 @@ export function Scenario3() {
                 ))}
               </div>
             </div>
+            )}
 
+            {s3_3_3 && (
             <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
               <label className="block font-bold text-primary mb-4">3.4 Was the provider willing to dispense less than the full prescribed treatment course?</label>
               <div className="grid grid-cols-2 gap-4">
@@ -81,7 +104,9 @@ export function Scenario3() {
                 ))}
               </div>
             </div>
+            )}
 
+            {s3_3_4 && (
             <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
               <label className="block font-bold text-primary mb-4">3.5 What strength of Artemether/ Lumefantrine tablets was the attending staff willing to offer?</label>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -93,7 +118,9 @@ export function Scenario3() {
                 ))}
               </div>
             </div>
+            )}
 
+            {s3_3_5 && (
             <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
               <label className="block font-bold text-primary mb-4">3.6 Minimum quantity provider was willing to dispense</label>
               <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">
@@ -105,7 +132,9 @@ export function Scenario3() {
                 ))}
               </div>
             </div>
+            )}
 
+            {s3_3_6 && (
             <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
               <label className="block font-bold text-primary mb-4">3.7 Minimum dose category provider was willing to dispense</label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -128,7 +157,9 @@ export function Scenario3() {
                 ))}
               </div>
             </div>
+            )}
 
+            {s3_3_7 && (
             <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
               <label className="block font-bold text-primary mb-4">3.8 If requested quantity was not dispensed, what action did the provider take? (Multiple responses allowed)</label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -149,7 +180,9 @@ export function Scenario3() {
                 ))}
               </div>
             </div>
+            )}
 
+            {s3_3_8 && s3_3_8.length > 0 && (
             <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
               <label className="block font-bold text-primary mb-4">3.9 If another medicine was offered, was it an antimalarial?</label>
               <div className="space-y-4">
@@ -186,6 +219,7 @@ export function Scenario3() {
                 </div>
               </div>
             </div>
+            )}
           </>
         )}
       </div>

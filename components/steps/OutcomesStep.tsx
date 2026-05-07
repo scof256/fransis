@@ -55,12 +55,6 @@ export function OutcomesStep() {
               </label>
             </div>
           </div>
-          
-          <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
-            <label className="block font-bold text-primary mb-2">1.03 Eligibility for prevalence denominator</label>
-            <p className="text-sm text-on-surface-variant mb-4">According to the analysis plan, this will include only outlets with tracer ACT (Artemether/Lumefantrine) in stock.</p>
-            <input type="text" {...register("s1_eligibility")} className="w-full bg-surface-container-high border-none rounded-xl py-3 px-4 text-primary font-bold focus:ring-2 focus:ring-secondary/50" placeholder="Enter eligibility details" />
-          </div>
         </div>
       )}
 
@@ -93,12 +87,6 @@ export function OutcomesStep() {
               </label>
             </div>
           </div>
-          
-          <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
-            <label className="block font-bold text-primary mb-2">1.03 Eligibility for prevalence denominator</label>
-            <p className="text-sm text-on-surface-variant mb-4">According to the analysis plan, this will include only outlets with tracer ACT (Artemether/Lumefantrine) in stock.</p>
-            <input type="text" {...register("s2_eligibility")} className="w-full bg-surface-container-high border-none rounded-xl py-3 px-4 text-primary font-bold focus:ring-2 focus:ring-secondary/50" placeholder="Enter eligibility details" />
-          </div>
         </div>
       )}
 
@@ -116,12 +104,6 @@ export function OutcomesStep() {
                 <span className="font-bold text-on-surface-variant group-has-[:checked]:text-[#041329]">No</span>
               </label>
             </div>
-          </div>
-          
-          <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
-            <label className="block font-bold text-primary mb-2">1.03 Eligibility for prevalence denominator</label>
-            <p className="text-sm text-on-surface-variant mb-4">According to the analysis plan, this will include only outlets with the prescribed tracer ACT (Artemether/Lumefantrine) in stock.</p>
-            <input type="text" {...register("s3_eligibility")} className="w-full bg-surface-container-high border-none rounded-xl py-3 px-4 text-primary font-bold focus:ring-2 focus:ring-secondary/50" placeholder="Enter eligibility details" />
           </div>
         </div>
       )}

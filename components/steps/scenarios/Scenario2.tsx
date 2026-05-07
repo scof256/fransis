@@ -238,7 +238,7 @@ export function Scenario2() {
             </div>
 
             <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
-              <label className="block font-bold text-primary mb-4">2.14. If another medicine option was offered, was it an antimalarial?</label>
+              <label className="block font-bold text-primary mb-4">2.14. If another medicine option was offered at level 3, was it an antimalarial?</label>
               <div className="space-y-4">
                 <div className="bg-surface-container-high p-4 rounded-xl border border-white/5">
                   <label className="flex items-center cursor-pointer group has-[:checked]:bg-gradient-to-br has-[:checked]:from-[#00E5FF] has-[:checked]:to-[#00b8cc] has-[:checked]:border-transparent">
@@ -270,6 +270,14 @@ export function Scenario2() {
                       <input type="text" {...register("s2_2_14_no_specify")} className="w-full bg-surface border-none rounded-lg py-2 px-4 text-primary focus:ring-2 focus:ring-secondary/50" placeholder="Enter details" />
                     </div>
                   )}
+                </div>
+
+                <div className="bg-surface-container-high p-4 rounded-xl border border-white/5">
+                  <label className="flex items-center cursor-pointer group has-[:checked]:bg-gradient-to-br has-[:checked]:from-[#00E5FF] has-[:checked]:to-[#00b8cc] has-[:checked]:border-transparent">
+                    <input type="radio" value="Not applicable" {...register("s2_2_14")} className="hidden" />
+                    <div className="w-5 h-5 rounded-full border-2 mr-3 flex-shrink-0 flex items-center justify-center border-outline-variant group-has-[:checked]:border-[#041329]"><div className="w-2.5 h-2.5 rounded-full bg-[#041329] opacity-0 group-has-[:checked]:opacity-100 transition-opacity"></div></div>
+                    <span className="font-bold text-on-surface-variant group-has-[:checked]:text-[#041329]">Not applicable</span>
+                  </label>
                 </div>
               </div>
             </div>

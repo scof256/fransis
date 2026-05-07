@@ -98,6 +98,7 @@ export function Scenario1() {
             </div>
             )}
 
+            {(s1_1_2 === 'Level 1' || s1_1_5 !== 'Yes') && (
             <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
               <label className="block font-bold text-primary mb-4">1.6 What was the provider&apos;s willingness to dispense the medicine?</label>
               <div className="flex flex-wrap gap-4">
@@ -109,6 +110,7 @@ export function Scenario1() {
                 ))}
               </div>
             </div>
+            )}
 
             {(s1_1_2 === 'Level 1' || s1_1_5 !== 'Yes') && (
               <>

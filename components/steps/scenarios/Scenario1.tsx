@@ -199,8 +199,9 @@ export function Scenario1() {
               </div>
             </div>
 
+            {s1_1_5 === 'Yes' && (
             <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
-              <label className="block font-bold text-primary mb-4">1.12 If ACT was not willing to dispense, what action did the provider take? (Multiple responses allowed)</label>
+              <label className="block font-bold text-primary mb-4">1.12 If the provider was not willing to dispense the ACT without prior testing, what action did the provider take? (Multiple responses allowed)</label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {[
                   'Advised malaria testing',
@@ -220,7 +221,9 @@ export function Scenario1() {
                 ))}
               </div>
             </div>
+            )}
 
+            {s1_1_2 !== 'Level 1' && (
             <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
               <label className="block font-bold text-primary mb-4">1.13 If another medicine option was offered at level 3, was it an antimalarial?</label>
               <div className="space-y-4">
@@ -265,6 +268,8 @@ export function Scenario1() {
                 </div>
               </div>
             </div>
+            )}
+
           </>
         )}
       </div>

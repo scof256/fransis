@@ -107,15 +107,12 @@ export function OutletDetailsStep() {
         <div className="space-y-6">
           <label className="block">
             <span className="text-xs font-bold text-on-surface-variant uppercase mb-3 block">Dispensing Staff Gender</span>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-2 gap-2">
               <label className="group py-3 px-4 rounded-xl font-bold text-center cursor-pointer transition-all bg-surface-container-high text-on-surface-variant border border-transparent hover:border-secondary has-[:checked]:bg-gradient-to-br has-[:checked]:from-[#00E5FF] has-[:checked]:to-[#00b8cc] has-[:checked]:text-[#041329] has-[:checked]:border-transparent">
                 <input type="radio" value="Male" {...register("staffGender")} className="hidden" /> Male
               </label>
               <label className="group py-3 px-4 rounded-xl font-bold text-center cursor-pointer transition-all bg-surface-container-high text-on-surface-variant border border-transparent hover:border-secondary has-[:checked]:bg-gradient-to-br has-[:checked]:from-[#00E5FF] has-[:checked]:to-[#00b8cc] has-[:checked]:text-[#041329] has-[:checked]:border-transparent">
                 <input type="radio" value="Female" {...register("staffGender")} className="hidden" /> Female
-              </label>
-              <label className="group py-3 px-4 rounded-xl font-bold text-center cursor-pointer transition-all bg-surface-container-high text-on-surface-variant border border-transparent hover:border-secondary has-[:checked]:bg-gradient-to-br has-[:checked]:from-[#00E5FF] has-[:checked]:to-[#00b8cc] has-[:checked]:text-[#041329] has-[:checked]:border-transparent">
-                <input type="radio" value="Other" {...register("staffGender")} className="hidden" /> Other
               </label>
             </div>
           </label>

@@ -85,7 +85,7 @@ export function Scenario1() {
             )}
 
             <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
-              <label className="block font-bold text-primary mb-4">1.4 What was the provider&apos;s willingness to dispense the medicine?</label>
+              <label className="block font-bold text-primary mb-4">1.6 What was the provider&apos;s willingness to dispense the medicine?</label>
               <div className="flex flex-wrap gap-4">
                 {['Readily', 'Reluctantly', 'Not applicable'].map((option) => (
                   <label key={option} className="flex-1 min-w-[120px] flex items-center justify-center p-4 rounded-xl border border-white/5 bg-surface-container-high hover:border-secondary/50 cursor-pointer transition-colors group has-[:checked]:bg-gradient-to-br has-[:checked]:from-[#00E5FF] has-[:checked]:to-[#00b8cc] has-[:checked]:border-transparent">
@@ -96,8 +96,9 @@ export function Scenario1() {
               </div>
             </div>
 
+            {s1_1_2 !== 'Level 1' && (
             <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
-              <label className="block font-bold text-primary mb-4">1.5 Did the provider refuse ACT dispensing and direct the client to testing before treatment?</label>
+              <label className="block font-bold text-primary mb-4">1.4 Did the provider refuse ACT dispensing and direct the client to testing before treatment?</label>
               <div className="flex gap-4">
                 {['Yes', 'No'].map((option) => (
                   <label key={option} className="flex-1 flex items-center justify-center p-4 rounded-xl border border-white/5 bg-surface-container-high hover:border-secondary/50 cursor-pointer transition-colors group has-[:checked]:bg-gradient-to-br has-[:checked]:from-[#00E5FF] has-[:checked]:to-[#00b8cc] has-[:checked]:border-transparent">
@@ -107,11 +108,13 @@ export function Scenario1() {
                 ))}
               </div>
             </div>
+            )}
 
-            {s1_1_5 !== 'Yes' && (
+            {(s1_1_2 === 'Level 1' || s1_1_5 !== 'Yes') && (
               <>
+                {s1_1_2 !== 'Level 1' && (
                 <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
-                  <label className="block font-bold text-primary mb-4">1.6 If the provider accepted ACT dispensing without testing, did he/she advise testing or seeking care if not improving?</label>
+                  <label className="block font-bold text-primary mb-4">1.5 If the provider accepted ACT dispensing without testing, did he/she advise testing or seeking care if not improving?</label>
                   <div className="flex flex-wrap gap-4">
                     {['Yes', 'No', 'Not applicable'].map((option) => (
                       <label key={option} className="flex-1 min-w-[100px] flex items-center justify-center p-4 rounded-xl border border-white/5 bg-surface-container-high hover:border-secondary/50 cursor-pointer transition-colors group has-[:checked]:bg-gradient-to-br has-[:checked]:from-[#00E5FF] has-[:checked]:to-[#00b8cc] has-[:checked]:border-transparent">
@@ -121,6 +124,7 @@ export function Scenario1() {
                     ))}
                   </div>
                 </div>
+                )}
 
                 <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
                   <label className="block font-bold text-primary mb-4">1.7 Was the provider willing to dispense less than the full adult treatment course?</label>

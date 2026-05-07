@@ -98,19 +98,7 @@ export function Scenario1() {
             </div>
             )}
 
-            {(s1_1_2 === 'Level 1' || s1_1_5 !== 'Yes') && (
-            <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
-              <label className="block font-bold text-primary mb-4">1.6 What was the provider&apos;s willingness to dispense the medicine?</label>
-              <div className="flex flex-wrap gap-4">
-                {['Readily', 'Reluctantly', 'Not applicable'].map((option) => (
-                  <label key={option} className="flex-1 min-w-[120px] flex items-center justify-center p-4 rounded-xl border border-white/5 bg-surface-container-high hover:border-secondary/50 cursor-pointer transition-colors group has-[:checked]:bg-gradient-to-br has-[:checked]:from-[#00E5FF] has-[:checked]:to-[#00b8cc] has-[:checked]:border-transparent">
-                    <input type="radio" value={option} {...register("s1_1_4")} className="hidden" />
-                    <span className="font-bold text-on-surface-variant group-has-[:checked]:text-[#041329]">{option}</span>
-                  </label>
-                ))}
-              </div>
-            </div>
-            )}
+
 
             {(s1_1_2 === 'Level 1' || s1_1_5 !== 'Yes') && (
               <>
@@ -127,6 +115,18 @@ export function Scenario1() {
                   </div>
                 </div>
                 )}
+
+                <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
+                  <label className="block font-bold text-primary mb-4">1.6 What was the provider&apos;s willingness to dispense the medicine?</label>
+                  <div className="flex flex-wrap gap-4">
+                    {['Readily', 'Reluctantly', 'Not applicable'].map((option) => (
+                      <label key={option} className="flex-1 min-w-[120px] flex items-center justify-center p-4 rounded-xl border border-white/5 bg-surface-container-high hover:border-secondary/50 cursor-pointer transition-colors group has-[:checked]:bg-gradient-to-br has-[:checked]:from-[#00E5FF] has-[:checked]:to-[#00b8cc] has-[:checked]:border-transparent">
+                        <input type="radio" value={option} {...register("s1_1_4")} className="hidden" />
+                        <span className="font-bold text-on-surface-variant group-has-[:checked]:text-[#041329]">{option}</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
 
                 <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
                   <label className="block font-bold text-primary mb-4">1.7 Was the provider willing to dispense less than the full adult treatment course?</label>

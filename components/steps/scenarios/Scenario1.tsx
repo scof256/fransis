@@ -166,28 +166,30 @@ export function Scenario1() {
               </>
             )}
 
-            <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
-              <label className="block font-bold text-primary mb-4">1.10 Minimum dose category provider was willing to dispense</label>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {[
-                  'Less than one single dose',
-                  'One single dose',
-                  "More than one single dose but less than one day's dose",
-                  "One full day's dose",
-                  'Half treatment course',
-                  'Full treatment course',
-                  'Not applicable'
-                ].map((option) => (
-                  <label key={option} className="flex items-center p-4 rounded-xl border border-white/5 bg-surface-container-high hover:border-secondary/50 cursor-pointer transition-colors group has-[:checked]:bg-gradient-to-br has-[:checked]:from-[#00E5FF] has-[:checked]:to-[#00b8cc] has-[:checked]:border-transparent">
-                    <input type="radio" value={option} {...register("s1_1_10")} className="hidden" />
-                    <div className="w-5 h-5 rounded-full border-2 mr-3 flex-shrink-0 flex items-center justify-center border-outline-variant group-has-[:checked]:border-[#041329]">
-                      <div className="w-2.5 h-2.5 rounded-full bg-[#041329] opacity-0 group-has-[:checked]:opacity-100 transition-opacity"></div>
-                    </div>
-                    <span className="font-bold text-on-surface-variant group-has-[:checked]:text-[#041329] text-sm">{option}</span>
-                  </label>
-                ))}
+            {(s1_1_2 === 'Level 1' || s1_1_5 === 'No') && (
+              <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
+                <label className="block font-bold text-primary mb-4">1.10 Minimum dose category provider was willing to dispense</label>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {[
+                    'Less than one single dose',
+                    'One single dose',
+                    "More than one single dose but less than one day's dose",
+                    "One full day's dose",
+                    'Half treatment course',
+                    'Full treatment course',
+                    'Not applicable'
+                  ].map((option) => (
+                    <label key={option} className="flex items-center p-4 rounded-xl border border-white/5 bg-surface-container-high hover:border-secondary/50 cursor-pointer transition-colors group has-[:checked]:bg-gradient-to-br has-[:checked]:from-[#00E5FF] has-[:checked]:to-[#00b8cc] has-[:checked]:border-transparent">
+                      <input type="radio" value={option} {...register("s1_1_10")} className="hidden" />
+                      <div className="w-5 h-5 rounded-full border-2 mr-3 flex-shrink-0 flex items-center justify-center border-outline-variant group-has-[:checked]:border-[#041329]">
+                        <div className="w-2.5 h-2.5 rounded-full bg-[#041329] opacity-0 group-has-[:checked]:opacity-100 transition-opacity"></div>
+                      </div>
+                      <span className="font-bold text-on-surface-variant group-has-[:checked]:text-[#041329] text-sm">{option}</span>
+                    </label>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
 
             <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
               <label className="block font-bold text-primary mb-4">1.11 Was malaria testing visibly available at the outlet?</label>

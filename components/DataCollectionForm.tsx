@@ -17,10 +17,58 @@ const STEPS = [
   { id: 5, name: 'Outcomes' }
 ];
 
+const FIELD_LABELS: Record<string, string> = {
+  s1_1_1: "1.1 ACT in stock",
+  s1_1_2: "1.2 Level willing to dispense ACT",
+  s1_1_3: "1.3 Assessment questions asked",
+  s1_1_4: "1.6 Willingness to dispense medicine",
+  s1_1_5: "1.4 Refused ACT and referred to testing",
+  s1_1_6: "1.5 Advised testing/seeking care if not improving",
+  s1_1_7: "1.7 Willing to dispense less than full adult course",
+  s1_1_8: "1.8 Artemether/Lumefantrine tablet strength offered",
+  s1_1_9: "1.9 Minimum quantity willing to dispense",
+  s1_1_10: "1.10 Minimum dose category willing to dispense",
+  s1_1_11: "1.11 Malaria testing visibly available",
+  s1_1_12: "1.12 Action taken when ACT was not dispensed",
+  s1_1_13: "1.13 Another medicine at level 3 was antimalarial",
+  s1_1_13_yes_specify: "1.13 Specify medicine",
+  s1_1_13_no_specify: "1.13 Specify medicine/reason",
+  s2_2_1: "2.1 ACT in stock",
+  s2_2_2: "2.2 First level willing to supply ACT",
+  s2_2_3: "2.3 Assessment questions asked",
+  s2_2_4: "2.7 Willingness to dispense medicine",
+  s2_2_5: "2.4 Refused ACT and referred to testing",
+  s2_2_6: "2.5 Required child physical review",
+  s2_2_7: "2.6 Advised testing/seeking care if not improving",
+  s2_2_8: "2.8 Willing to dispense less than full child course",
+  s2_2_9: "2.9 Artemether/Lumefantrine tablet strength offered",
+  s2_2_10: "2.10 Minimum quantity willing to dispense",
+  s2_2_11: "2.11 Minimum dose category willing to dispense",
+  s2_2_12: "2.12 Malaria testing visibly available",
+  s2_2_13: "2.13 Action taken if ACT not dispensed",
+  s2_2_14: "2.14 Another medicine at level 3 was antimalarial",
+  s2_2_14_yes_specify: "2.14 Specify medicine",
+  s2_2_14_no_specify: "2.14 Specify reason",
+  s3_3_1: "3.1 ACT in stock",
+  s3_3_2_a: "3.2 Confirmed/inspected prescription",
+  s3_3_2_b: "3.2 Willing to dispense prescription",
+  s3_3_3: "3.3 Willingness judgment",
+  s3_3_4: "3.4 Willing to dispense less than full prescribed course",
+  s3_3_5: "3.5 Artemether/Lumefantrine tablet strength offered",
+  s3_3_6: "3.6 Minimum quantity willing to dispense",
+  s3_3_7: "3.7 Minimum dose category willing to dispense",
+  s3_3_8: "3.8 Action if requested quantity not dispensed",
+  s3_3_9: "3.9 Another medicine offered was antimalarial",
+  s3_3_9_yes_specify: "3.9 Specify medicine",
+  s3_3_9_no_specify: "3.9 Specify medicine/reason"
+};
+
 export default function DataCollectionForm() {
   const router = useRouter();
   const [currentStep, setCurrentStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [missingFields, setMissingFields] = useState<string[]>([]);
+  const [showMissingFieldsBanner, setShowMissingFieldsBanner] = useState(true);
   
   const methods = useForm({
     mode: "onChange"
@@ -32,6 +80,7 @@ export default function DataCollectionForm() {
   const s2_2_1 = methods.watch("s2_2_1");
   const s3_3_1 = methods.watch("s3_3_1");
   const values = methods.watch();
+  const readableMissingFields = missingFields.map((field) => FIELD_LABELS[field] ?? field);
   const shouldSubmitFromAssessment =
     currentStep === 4 &&
     ((scenario === "1" && (s1_1_1 === "No" || s1_1_1 === "Could not determine")) ||
@@ -51,22 +100,62 @@ export default function DataCollectionForm() {
       if (scenario === "1") {
         fieldsToValidate = ['s1_1_1'];
         if (values.s1_1_1 === "Yes") {
-          fieldsToValidate.push('s1_1_2', 's1_1_4', 's1_1_10', 's1_1_11', 's1_1_12', 's1_1_13');
-          if (values.s1_1_2 !== 'Level 1') {
-            fieldsToValidate.push('s1_1_3', 's1_1_5', 's1_1_6');
+          fieldsToValidate.push('s1_1_2');
+          const levelOneSupply = values.s1_1_2 === 'Level 1';
+          const nonLevelOnePath = values.s1_1_2 && values.s1_1_2 !== 'Level 1';
+
+          if (nonLevelOnePath) {
+            fieldsToValidate.push('s1_1_3', 's1_1_5');
+            if (values.s1_1_5 === 'No') {
+              fieldsToValidate.push('s1_1_6');
+            }
           }
-          if (values.s1_1_2 === 'Level 1' || values.s1_1_5 !== 'Yes') {
-            fieldsToValidate.push('s1_1_7', 's1_1_8', 's1_1_9');
+
+          const runDispensingFlow = levelOneSupply || values.s1_1_5 === 'No';
+          if (runDispensingFlow) {
+            fieldsToValidate.push('s1_1_4', 's1_1_7', 's1_1_8', 's1_1_9', 's1_1_10');
           }
-          if (values.s1_1_13 === 'Yes') fieldsToValidate.push('s1_1_13_yes_specify');
-          if (values.s1_1_13 === 'No') fieldsToValidate.push('s1_1_13_no_specify');
+
+          fieldsToValidate.push('s1_1_11');
+          if (values.s1_1_5 === 'Yes') {
+            fieldsToValidate.push('s1_1_12');
+            if (values.s1_1_2 === 'Level 3') {
+              fieldsToValidate.push('s1_1_13');
+              if (values.s1_1_13 === 'Yes') fieldsToValidate.push('s1_1_13_yes_specify');
+              if (values.s1_1_13 === 'No') fieldsToValidate.push('s1_1_13_no_specify');
+            }
+          }
         }
       } else if (scenario === "2") {
         fieldsToValidate = ['s2_2_1'];
         if (values.s2_2_1 === 'Yes') {
-          fieldsToValidate.push('s2_2_2', 's2_2_3', 's2_2_4', 's2_2_5');
-          if (values.s2_2_5 && values.s2_2_5 !== 'Yes') {
-            fieldsToValidate.push('s2_2_6', 's2_2_7', 's2_2_8', 's2_2_9', 's2_2_10', 's2_2_11', 's2_2_12', 's2_2_13', 's2_2_14');
+          fieldsToValidate.push('s2_2_2');
+          const levelOneSupply = values.s2_2_2 === 'Level 1';
+          const nonLevelOnePath = values.s2_2_2 && values.s2_2_2 !== 'Level 1';
+
+          if (nonLevelOnePath) {
+            fieldsToValidate.push('s2_2_3', 's2_2_5');
+          }
+
+          const runDispensingFlow = levelOneSupply || values.s2_2_5 === 'No';
+          if (nonLevelOnePath && values.s2_2_5 === 'No') {
+            fieldsToValidate.push('s2_2_6', 's2_2_7');
+          }
+
+          if (runDispensingFlow) {
+            fieldsToValidate.push('s2_2_4', 's2_2_8', 's2_2_9', 's2_2_10', 's2_2_11', 's2_2_12');
+          }
+
+          if (values.s2_2_5 === 'Yes') {
+            fieldsToValidate.push('s2_2_12');
+          }
+
+          if (values.s2_2_12) {
+            fieldsToValidate.push('s2_2_13');
+          }
+
+          if (values.s2_2_13 && values.s2_2_13.length > 0) {
+            fieldsToValidate.push('s2_2_14');
             if (values.s2_2_14 === 'Yes') fieldsToValidate.push('s2_2_14_yes_specify');
             if (values.s2_2_14 === 'No') fieldsToValidate.push('s2_2_14_no_specify');
           }
@@ -74,9 +163,19 @@ export default function DataCollectionForm() {
       } else if (scenario === "3") {
         fieldsToValidate = ['s3_3_1'];
         if (values.s3_3_1 === 'Yes') {
-          fieldsToValidate.push('s3_3_2_a', 's3_3_2_b', 's3_3_3', 's3_3_4', 's3_3_5', 's3_3_6', 's3_3_7', 's3_3_8', 's3_3_9');
-          if (values.s3_3_9 === 'Yes') fieldsToValidate.push('s3_3_9_yes_specify');
-          if (values.s3_3_9 === 'No') fieldsToValidate.push('s3_3_9_no_specify');
+          fieldsToValidate.push('s3_3_2_a');
+          if (values.s3_3_2_a) fieldsToValidate.push('s3_3_2_b');
+          if (values.s3_3_2_b) fieldsToValidate.push('s3_3_3');
+          if (values.s3_3_3) fieldsToValidate.push('s3_3_4');
+          if (values.s3_3_4) fieldsToValidate.push('s3_3_5');
+          if (values.s3_3_5) fieldsToValidate.push('s3_3_6');
+          if (values.s3_3_6) fieldsToValidate.push('s3_3_7');
+          if (values.s3_3_7) fieldsToValidate.push('s3_3_8');
+          if (values.s3_3_8 && values.s3_3_8.length > 0) {
+            fieldsToValidate.push('s3_3_9');
+            if (values.s3_3_9 === 'Yes') fieldsToValidate.push('s3_3_9_yes_specify');
+            if (values.s3_3_9 === 'No') fieldsToValidate.push('s3_3_9_no_specify');
+          }
         }
       }
     } else if (currentStep === 5) {
@@ -87,17 +186,24 @@ export default function DataCollectionForm() {
 
     const isStepValid = await trigger(fieldsToValidate);
     const formValues = getValues();
-    const hasAllRequiredValues = fieldsToValidate.every((field) => {
+    const missing = fieldsToValidate.filter((field) => {
       const value = formValues[field];
-      if (Array.isArray(value)) return value.length > 0;
-      return value !== undefined && value !== null && value !== '';
+      if (Array.isArray(value)) return value.length === 0;
+      return value === undefined || value === null || value === '';
     });
+    const hasAllRequiredValues = missing.length === 0;
     
     if (isStepValid && hasAllRequiredValues) {
+      setMissingFields([]);
+      setShowMissingFieldsBanner(true);
       setCurrentStep((prev) => Math.min(prev + 1, STEPS.length));
       window.scrollTo(0, 0);
     } else if (!hasAllRequiredValues) {
-      alert("Please complete all required entries before continuing.");
+      setMissingFields(missing);
+      setShowMissingFieldsBanner(true);
+    } else {
+      setMissingFields(fieldsToValidate);
+      setShowMissingFieldsBanner(true);
     }
   };
 
@@ -168,6 +274,11 @@ export default function DataCollectionForm() {
             style={{ width: `${(currentStep / STEPS.length) * 100}%` }}
           ></div>
         </div>
+        {missingFields.length > 0 && (
+          <p className="mt-3 text-xs text-warning font-semibold">
+            Missing before next step: {readableMissingFields.join(", ")}
+          </p>
+        )}
       </div>
 
       {/* Step Header */}
@@ -189,6 +300,22 @@ export default function DataCollectionForm() {
           </div>
 
           {/* Bottom Navigation Shell */}
+          {missingFields.length > 0 && showMissingFieldsBanner && (
+            <div className="fixed bottom-24 left-4 right-4 z-50 rounded-xl border border-warning/40 bg-warning-container/20 px-4 py-3 text-warning backdrop-blur-xl">
+              <div className="flex items-start justify-between gap-3">
+                <p className="text-xs font-bold uppercase tracking-wide mb-1">Please complete these fields:</p>
+                <button
+                  type="button"
+                  onClick={() => setShowMissingFieldsBanner(false)}
+                  className="text-xs font-bold uppercase tracking-wide text-warning/90 hover:text-warning"
+                >
+                  Close
+                </button>
+              </div>
+              <p className="text-xs break-words">{readableMissingFields.join(", ")}</p>
+            </div>
+          )}
+
           <nav className="bg-[#27354c]/30 backdrop-blur-2xl fixed bottom-0 left-0 w-full h-20 z-50 flex justify-around items-center px-4 pb-safe rounded-t-2xl border-t border-white/10 shadow-[0_-8px_32px_rgba(0,0,0,0.4)]">
             <button
               type="button"

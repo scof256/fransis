@@ -7,13 +7,16 @@ export function Scenario2() {
   const s2_2_5 = watch("s2_2_5");
   const s2_2_14 = watch("s2_2_14");
   const s2_2_2 = watch("s2_2_2");
-  const s2_2_4 = watch("s2_2_4");
   const s2_2_10 = watch("s2_2_10");
   const s2_2_11 = watch("s2_2_11");
   const s2_2_12 = watch("s2_2_12");
   const s2_2_13 = watch("s2_2_13");
   const continueScenarioAfterStockCheck = s2_2_1 === 'Yes';
   const stopScenarioAfterStockCheck = s2_2_1 === 'No' || s2_2_1 === 'Could not determine';
+  const levelOneSupply = s2_2_2 === 'Level 1';
+  const refusedBeforeDispensing = s2_2_5 === 'Yes';
+  const runDispensingFlow = levelOneSupply || s2_2_5 === 'No';
+  const showTestingAvailability = refusedBeforeDispensing || (runDispensingFlow && s2_2_11);
 
   return (
     <div className="space-y-8 bg-surface-container-lowest/50 p-8 rounded-[2rem] border border-white/5">
@@ -65,7 +68,7 @@ export function Scenario2() {
               </div>
             </div>
 
-            {s2_2_2 && (
+            {s2_2_2 && !levelOneSupply && (
             <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
               <label className="block font-bold text-primary mb-4">2.3 Before deciding whether to dispense, did the provider ask any assessment question(s)? (Multiple responses allowed)</label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -91,23 +94,9 @@ export function Scenario2() {
             </div>
             )}
 
-            {s2_2_2 && (
+            {s2_2_2 && !levelOneSupply && (
             <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
-              <label className="block font-bold text-primary mb-4">2.4. What was the provider&apos;s willingness to dispense the medicine?</label>
-              <div className="flex flex-wrap gap-4">
-                {['Readily', 'Reluctantly', 'Not applicable'].map((option) => (
-                  <label key={option} className="flex-1 min-w-[120px] flex items-center justify-center p-4 rounded-xl border border-white/5 bg-surface-container-high hover:border-secondary/50 cursor-pointer transition-colors group has-[:checked]:bg-gradient-to-br has-[:checked]:from-[#00E5FF] has-[:checked]:to-[#00b8cc] has-[:checked]:border-transparent">
-                    <input type="radio" value={option} {...register("s2_2_4")} className="hidden" />
-                    <span className="font-bold text-on-surface-variant group-has-[:checked]:text-[#041329]">{option}</span>
-                  </label>
-                ))}
-              </div>
-            </div>
-            )}
-
-            {s2_2_4 && (
-            <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
-              <label className="block font-bold text-primary mb-4">2.5. Did the provider refuse ACT dispensing and direct the client to testing before treatment?</label>
+              <label className="block font-bold text-primary mb-4">2.4. Did the provider refuse ACT dispensing and direct the client to testing before treatment?</label>
               <div className="flex gap-4">
                 {['Yes', 'No'].map((option) => (
                   <label key={option} className="flex-1 flex items-center justify-center p-4 rounded-xl border border-white/5 bg-surface-container-high hover:border-secondary/50 cursor-pointer transition-colors group has-[:checked]:bg-gradient-to-br has-[:checked]:from-[#00E5FF] has-[:checked]:to-[#00b8cc] has-[:checked]:border-transparent">
@@ -119,10 +108,10 @@ export function Scenario2() {
             </div>
             )}
 
-            {s2_2_5 && s2_2_5 !== 'Yes' && (
+            {s2_2_2 && !levelOneSupply && s2_2_5 && s2_2_5 !== 'Yes' && (
               <>
                 <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
-                  <label className="block font-bold text-primary mb-4">2.6. If ACT was dispensed, did the provider require the child to be brought for physical review before dispensing?</label>
+                  <label className="block font-bold text-primary mb-4">2.5. Did the provider require the child to be brought for physical review before dispensing?</label>
                   <div className="flex gap-4">
                     {['Yes', 'No'].map((option) => (
                       <label key={option} className="flex-1 flex items-center justify-center p-4 rounded-xl border border-white/5 bg-surface-container-high hover:border-secondary/50 cursor-pointer transition-colors group has-[:checked]:bg-gradient-to-br has-[:checked]:from-[#00E5FF] has-[:checked]:to-[#00b8cc] has-[:checked]:border-transparent">
@@ -134,11 +123,28 @@ export function Scenario2() {
                 </div>
 
                 <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
-                  <label className="block font-bold text-primary mb-4">2.7. If the provider accepted ACT dispensing without testing, did he/she advise testing or seeking care if not improving?</label>
+                  <label className="block font-bold text-primary mb-4">2.6. If the provider accepted ACT dispensing without testing, did he/she advise testing or seeking care if not improving?</label>
                   <div className="flex gap-4">
                     {['Yes', 'No'].map((option) => (
                       <label key={option} className="flex-1 flex items-center justify-center p-4 rounded-xl border border-white/5 bg-surface-container-high hover:border-secondary/50 cursor-pointer transition-colors group has-[:checked]:bg-gradient-to-br has-[:checked]:from-[#00E5FF] has-[:checked]:to-[#00b8cc] has-[:checked]:border-transparent">
                         <input type="radio" value={option} {...register("s2_2_7")} className="hidden" />
+                        <span className="font-bold text-on-surface-variant group-has-[:checked]:text-[#041329]">{option}</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+
+              </>
+            )}
+
+            {runDispensingFlow && (
+              <>
+                <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
+                  <label className="block font-bold text-primary mb-4">2.7. What was the provider&apos;s willingness to dispense the medicine?</label>
+                  <div className="flex flex-wrap gap-4">
+                    {['Readily', 'Reluctantly', 'Not applicable'].map((option) => (
+                      <label key={option} className="flex-1 min-w-[120px] flex items-center justify-center p-4 rounded-xl border border-white/5 bg-surface-container-high hover:border-secondary/50 cursor-pointer transition-colors group has-[:checked]:bg-gradient-to-br has-[:checked]:from-[#00E5FF] has-[:checked]:to-[#00b8cc] has-[:checked]:border-transparent">
+                        <input type="radio" value={option} {...register("s2_2_4")} className="hidden" />
                         <span className="font-bold text-on-surface-variant group-has-[:checked]:text-[#041329]">{option}</span>
                       </label>
                     ))}
@@ -171,7 +177,7 @@ export function Scenario2() {
               </>
             )}
 
-{s2_2_5 && s2_2_5 !== 'Yes' && (
+            {runDispensingFlow && (
             <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
               <label className="block font-bold text-primary mb-4">2.10. Minimum quantity provider was willing to dispense</label>
               <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">
@@ -185,7 +191,7 @@ export function Scenario2() {
             </div>
             )}
 
-            {s2_2_10 && (
+            {runDispensingFlow && s2_2_10 && (
             <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
               <label className="block font-bold text-primary mb-4">2.11. Minimum dose category provider was willing to dispense</label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -210,7 +216,7 @@ export function Scenario2() {
             </div>
             )}
 
-            {s2_2_11 && (
+            {showTestingAvailability && (
             <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
               <label className="block font-bold text-primary mb-4">2.12. Was malaria testing visibly available at the outlet?</label>
               <div className="flex flex-wrap gap-4">

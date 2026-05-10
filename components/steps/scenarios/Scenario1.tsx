@@ -227,7 +227,7 @@ export function Scenario1() {
             </div>
             )}
 
-            {s1_1_2 === 'Level 3' && (s1_1_5 === 'Yes' || s1_1_5 === 'No') && (
+            {s1_1_2 !== 'Level 1' && s1_1_2 !== 'Level 2' && s1_1_5 === 'Yes' && (
             <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
               <label className="block font-bold text-primary mb-4">1.13 If another medicine option was offered at level 3, was it an antimalarial?</label>
               <div className="space-y-4">

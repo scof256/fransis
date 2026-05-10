@@ -119,12 +119,11 @@ export default function DataCollectionForm() {
           fieldsToValidate.push('s1_1_11');
           if (values.s1_1_5 === 'Yes') {
             fieldsToValidate.push('s1_1_12');
-          }
-
-          if (values.s1_1_2 === 'Level 3' && (values.s1_1_5 === 'Yes' || values.s1_1_5 === 'No')) {
-            fieldsToValidate.push('s1_1_13');
-            if (values.s1_1_13 === 'Yes') fieldsToValidate.push('s1_1_13_yes_specify');
-            if (values.s1_1_13 === 'No') fieldsToValidate.push('s1_1_13_no_specify');
+            if (values.s1_1_2 === 'Level 3') {
+              fieldsToValidate.push('s1_1_13');
+              if (values.s1_1_13 === 'Yes') fieldsToValidate.push('s1_1_13_yes_specify');
+              if (values.s1_1_13 === 'No') fieldsToValidate.push('s1_1_13_no_specify');
+            }
           }
         }
       } else if (scenario === "2") {

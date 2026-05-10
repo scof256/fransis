@@ -119,11 +119,12 @@ export default function DataCollectionForm() {
           fieldsToValidate.push('s1_1_11');
           if (values.s1_1_5 === 'Yes') {
             fieldsToValidate.push('s1_1_12');
-            if (values.s1_1_2 === 'Level 3') {
-              fieldsToValidate.push('s1_1_13');
-              if (values.s1_1_13 === 'Yes') fieldsToValidate.push('s1_1_13_yes_specify');
-              if (values.s1_1_13 === 'No') fieldsToValidate.push('s1_1_13_no_specify');
-            }
+          }
+
+          if (values.s1_1_2 === 'Level 3' && (values.s1_1_5 === 'Yes' || values.s1_1_5 === 'No')) {
+            fieldsToValidate.push('s1_1_13');
+            if (values.s1_1_13 === 'Yes') fieldsToValidate.push('s1_1_13_yes_specify');
+            if (values.s1_1_13 === 'No') fieldsToValidate.push('s1_1_13_no_specify');
           }
         }
       } else if (scenario === "2") {
@@ -132,6 +133,8 @@ export default function DataCollectionForm() {
           fieldsToValidate.push('s2_2_2');
           const levelOneSupply = values.s2_2_2 === 'Level 1';
           const nonLevelOnePath = values.s2_2_2 && values.s2_2_2 !== 'Level 1';
+          const alternativeMedicineEligibleLevels = ['Level 3', 'Not supplied at any level'];
+          const showAlternativeMedicineFollowup = alternativeMedicineEligibleLevels.includes(values.s2_2_2);
 
           if (nonLevelOnePath) {
             fieldsToValidate.push('s2_2_3', 's2_2_5');
@@ -150,11 +153,11 @@ export default function DataCollectionForm() {
             fieldsToValidate.push('s2_2_12');
           }
 
-          if (values.s2_2_12) {
+          if (!levelOneSupply && values.s2_2_5 === 'Yes' && values.s2_2_12) {
             fieldsToValidate.push('s2_2_13');
           }
 
-          if (values.s2_2_13 && values.s2_2_13.length > 0) {
+          if (values.s2_2_5 === 'Yes' && showAlternativeMedicineFollowup && values.s2_2_13 && values.s2_2_13.length > 0) {
             fieldsToValidate.push('s2_2_14');
             if (values.s2_2_14 === 'Yes') fieldsToValidate.push('s2_2_14_yes_specify');
             if (values.s2_2_14 === 'No') fieldsToValidate.push('s2_2_14_no_specify');

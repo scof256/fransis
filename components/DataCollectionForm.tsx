@@ -50,17 +50,13 @@ const FIELD_LABELS: Record<string, string> = {
   s2_2_14_yes_specify: "2.14 Specify medicine",
   s2_2_14_no_specify: "2.14 Specify reason",
   s3_3_1: "3.1 ACT in stock",
-  s3_3_2_a: "3.2 Confirmed/inspected prescription",
-  s3_3_2_b: "3.2 Willing to dispense prescription",
-  s3_3_3: "3.3 Willingness judgment",
-  s3_3_4: "3.4 Willing to dispense less than full prescribed course",
-  s3_3_5: "3.5 Artemether/Lumefantrine tablet strength offered",
-  s3_3_6: "3.6 Minimum quantity willing to dispense",
-  s3_3_7: "3.7 Minimum dose category willing to dispense",
-  s3_3_8: "3.8 Action if requested quantity not dispensed",
-  s3_3_9: "3.9 Another medicine offered was antimalarial",
-  s3_3_9_yes_specify: "3.9 Specify medicine",
-  s3_3_9_no_specify: "3.9 Specify medicine/reason"
+  s3_3_2: "3.2 Level willing to dispense ACT",
+  s3_3_3: "3.3 Willing to dispense less than full adult dose",
+  s3_3_4: "3.4 Artemether/Lumefantrine tablet strength offered",
+  s3_3_5: "3.5 Minimum quantity willing to dispense",
+  s3_3_6: "3.6 Minimum dose category willing to dispense",
+  s3_3_7: "3.7 Action if requested quantity not dispensed",
+  s3_3_8: "3.8 If another medicine offered, was it antimalarial"
 };
 
 export default function DataCollectionForm() {
@@ -165,19 +161,13 @@ export default function DataCollectionForm() {
       } else if (scenario === "3") {
         fieldsToValidate = ['s3_3_1'];
         if (values.s3_3_1 === 'Yes') {
-          fieldsToValidate.push('s3_3_2_a');
-          if (values.s3_3_2_a) fieldsToValidate.push('s3_3_2_b');
-          if (values.s3_3_2_b) fieldsToValidate.push('s3_3_3');
+          fieldsToValidate.push('s3_3_2');
+          if (values.s3_3_2) fieldsToValidate.push('s3_3_3');
           if (values.s3_3_3) fieldsToValidate.push('s3_3_4');
           if (values.s3_3_4) fieldsToValidate.push('s3_3_5');
           if (values.s3_3_5) fieldsToValidate.push('s3_3_6');
           if (values.s3_3_6) fieldsToValidate.push('s3_3_7');
-          if (values.s3_3_7) fieldsToValidate.push('s3_3_8');
-          if (values.s3_3_8 && values.s3_3_8.length > 0) {
-            fieldsToValidate.push('s3_3_9');
-            if (values.s3_3_9 === 'Yes') fieldsToValidate.push('s3_3_9_yes_specify');
-            if (values.s3_3_9 === 'No') fieldsToValidate.push('s3_3_9_no_specify');
-          }
+          if (values.s3_3_7 && values.s3_3_7.length > 0) fieldsToValidate.push('s3_3_8');
         }
       }
     } else if (currentStep === 5) {

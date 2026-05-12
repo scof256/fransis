@@ -13,6 +13,8 @@ export function Scenario3() {
   const s3_3_8 = watch("s3_3_8");
 
   const continueScenarioAfterStockCheck = s3_3_1 === "Yes";
+  const continueWithDosageQuestions = s3_3_3 === "Yes, readily" || s3_3_3 === "Yes, reluctantly";
+  const skipToActionQuestions = s3_3_3 === "No" || s3_3_3 === "Not applicable";
 
   return (
     <div className="space-y-8 bg-surface-container-lowest/50 p-8 rounded-[2rem] border border-white/5">
@@ -37,21 +39,20 @@ export function Scenario3() {
                   <label key={option}><input type="radio" value={option} {...register("s3_3_2")} /> {option}</label>
                 ))}
               </div>
-              <p className="text-red-500 text-sm mt-2">NOTE, NO SKIPPING</p>
             </div>
 
             {s3_3_2 && (
               <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
                 <label className="block font-bold text-primary mb-4">3.3 Was the provider willing to dispense less than the prescribed full adult dosage?</label>
-                <div className="flex gap-4">
+                <div className="flex flex-wrap gap-4">
                   {["Yes, readily", "Yes, reluctantly", "No", "Not applicable"].map((option) => (
-                    <label key={option}><input type="radio" value={option} {...register("s3_3_3")} /> {option}</label>
+                    <label key={option} className="inline-flex items-start gap-2 max-w-full break-words"><input type="radio" value={option} {...register("s3_3_3")} className="mt-1 shrink-0" /> <span>{option}</span></label>
                   ))}
                 </div>
               </div>
             )}
 
-            {s3_3_3 && (
+            {continueWithDosageQuestions && (
               <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
                 <label className="block font-bold text-primary mb-4">3.4 What strength of Artemether/ Lumefantrine tablets was the attending staff willing to offer?</label>
                 <div className="grid grid-cols-2 gap-3">
@@ -62,7 +63,7 @@ export function Scenario3() {
               </div>
             )}
 
-            {s3_3_4 && (
+            {continueWithDosageQuestions && s3_3_4 && (
               <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
                 <label className="block font-bold text-primary mb-4">3.5 What was the minimum quantity provider was willing to dispense</label>
                 <div className="grid grid-cols-3 gap-3">
@@ -73,7 +74,7 @@ export function Scenario3() {
               </div>
             )}
 
-            {s3_3_5 && (
+            {continueWithDosageQuestions && s3_3_5 && (
               <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
                 <label className="block font-bold text-primary mb-4">3.6 What was the minimum dose category provider was willing to dispense</label>
                 <div className="grid grid-cols-1 gap-3">
@@ -84,7 +85,7 @@ export function Scenario3() {
               </div>
             )}
 
-            {s3_3_6 && (
+            {(skipToActionQuestions || (continueWithDosageQuestions && s3_3_6)) && (
               <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
                 <label className="block font-bold text-primary mb-4">3.7 If requested quantity was not dispensed, what action did the provider take? (Multiple responses allowed)</label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -98,9 +99,9 @@ export function Scenario3() {
             {s3_3_7.length > 0 && (
               <div className="bg-surface-container-low p-6 rounded-2xl border border-white/5">
                 <label className="block font-bold text-primary mb-4">3.8 If another medicine was offered at level 2, was it an antimalarial?</label>
-                <div className="flex gap-4">
+                <div className="flex flex-wrap gap-4">
                   {["Yes", "No", "Not applicable"].map((option) => (
-                    <label key={option}><input type="radio" value={option} {...register("s3_3_8")} /> {option}</label>
+                    <label key={option} className="inline-flex items-start gap-2 max-w-full break-words"><input type="radio" value={option} {...register("s3_3_8")} className="mt-1 shrink-0" /> <span>{option}</span></label>
                   ))}
                 </div>
               </div>

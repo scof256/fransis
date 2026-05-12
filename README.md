@@ -15,6 +15,21 @@ View your app in AI Studio: https://ai.studio/apps/716fc872-0dc8-450c-a404-fe2ea
 
 1. Install dependencies:
    `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
+2. Copy env template and configure secrets:
+   `cp .env.example .env.local`
+3. Set `GEMINI_API_KEY` in `.env.local`.
+4. Add your Prisma PostgreSQL connection string in `.env.local`:
+   - `PRISMA_DATABASE_URL`
+5. Run the app:
    `npm run dev`
+
+
+## Prisma database
+
+Use your Prisma Data Platform/PostgreSQL URI in local development:
+
+```env
+PRISMA_DATABASE_URL="postgres://USER:PASSWORD@HOST:5432/postgres?sslmode=require"
+```
+
+> Do not commit real credentials into the repository. Keep them only in `.env.local`.

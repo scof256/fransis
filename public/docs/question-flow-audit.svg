@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="2100" viewBox="0 0 2200 2100">
+  <style>
+    .title{font:700 38px Arial;fill:#0f172a}
+    .subtitle{font:500 20px Arial;fill:#334155}
+    .box{fill:#f8fafc;stroke:#0ea5e9;stroke-width:2;rx:14;ry:14}
+    .decision{fill:#fff7ed;stroke:#f97316;stroke-width:2}
+    .text{font:600 18px Arial;fill:#0f172a}
+    .small{font:500 15px Arial;fill:#334155}
+    .line{stroke:#475569;stroke-width:2;fill:none;marker-end:url(#arrow)}
+    .yesno{font:700 14px Arial;fill:#0f172a}
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <text x="50" y="60" class="title">Data Collection Question Flow (Audit Diagram)</text>
+  <text x="50" y="95" class="subtitle">Derived from step validation logic in DataCollectionForm.tsx</text>
+
+  <rect x="70" y="140" width="420" height="90" class="box"/>
+  <text x="90" y="180" class="text">Step 1: Basic Information</text>
+  <text x="90" y="208" class="small">interviewerCode, date, time, outletId, district, county, subCounty</text>
+
+  <rect x="70" y="280" width="420" height="90" class="box"/>
+  <text x="90" y="320" class="text">Step 2: Outlet Details</text>
+  <text x="90" y="348" class="small">settingType, premiseType, staffGender, providerAge, facilityNameVisible, licenceDisplayed</text>
+
+  <rect x="70" y="420" width="420" height="90" class="box"/>
+  <text x="90" y="460" class="text">Step 3: Scenario Selection</text>
+  <text x="90" y="488" class="small">scenario ∈ {1,2,3}</text>
+
+  <polygon points="280,570 430,650 280,730 130,650" class="decision"/>
+  <text x="228" y="655" class="text">Scenario?</text>
+
+  <rect x="560" y="560" width="520" height="360" class="box"/>
+  <text x="580" y="595" class="text">Scenario 1 (Adult) Assessment questions</text>
+  <text x="580" y="625" class="small">Always: s1_1_1</text>
+  <text x="580" y="650" class="small">If s1_1_1=Yes: s1_1_2</text>
+  <text x="580" y="675" class="small">If level !=1: s1_1_3, s1_1_5 (+ s1_1_6 if s1_1_5=No)</text>
+  <text x="580" y="700" class="small">Dispensing flow (level1 or s1_1_5=No): s1_1_4, s1_1_7..s1_1_10</text>
+  <text x="580" y="725" class="small">Always when in Yes-path: s1_1_11</text>
+  <text x="580" y="750" class="small">If s1_1_5=Yes: s1_1_12</text>
+  <text x="580" y="775" class="small">If level3: s1_1_13 (+ _yes_specify or _no_specify)</text>
+  <text x="580" y="805" class="small">If s1_1_1 in {No,Could not determine} ⇒ skip to submit</text>
+
+  <rect x="560" y="970" width="520" height="390" class="box"/>
+  <text x="580" y="1005" class="text">Scenario 2 (Pediatric) Assessment questions</text>
+  <text x="580" y="1035" class="small">Always: s2_2_1</text>
+  <text x="580" y="1060" class="small">If s2_2_1=Yes: s2_2_2</text>
+  <text x="580" y="1085" class="small">If level !=1: s2_2_3, s2_2_5</text>
+  <text x="580" y="1110" class="small">If level !=1 and s2_2_5=No: s2_2_6, s2_2_7</text>
+  <text x="580" y="1135" class="small">Dispensing flow (level1 or s2_2_5=No): s2_2_4, s2_2_8..s2_2_12</text>
+  <text x="580" y="1160" class="small">If s2_2_5=Yes: s2_2_12</text>
+  <text x="580" y="1185" class="small">If !level1 and s2_2_5=Yes and s2_2_12: s2_2_13</text>
+  <text x="580" y="1210" class="small">If alt-med follow-up condition: s2_2_14 (+ _yes_specify/_no_specify)</text>
+  <text x="580" y="1240" class="small">If s2_2_1 in {No,Could not determine} ⇒ skip to submit</text>
+
+  <rect x="560" y="1410" width="520" height="270" class="box"/>
+  <text x="580" y="1445" class="text">Scenario 3 (Prescription) Assessment questions</text>
+  <text x="580" y="1475" class="small">Always: s3_3_1</text>
+  <text x="580" y="1500" class="small">If s3_3_1=Yes and prior answered:</text>
+  <text x="600" y="1525" class="small">s3_3_2 → s3_3_3 → s3_3_4 → s3_3_5 → s3_3_6 → s3_3_7 → s3_3_8</text>
+  <text x="580" y="1555" class="small">If s3_3_1 in {No,Could not determine} ⇒ skip to submit</text>
+
+  <rect x="1170" y="880" width="430" height="180" class="box"/>
+  <text x="1190" y="920" class="text">Step 5: Outcomes (scenario-specific)</text>
+  <text x="1190" y="948" class="small">Scenario 1: s1_outcome_a, s1_outcome_b</text>
+  <text x="1190" y="973" class="small">Scenario 2: s2_outcome_a, s2_outcome_b</text>
+  <text x="1190" y="998" class="small">Scenario 3: s3_outcome_a, s3_outcome_b</text>
+
+  <rect x="1700" y="880" width="380" height="120" class="box"/>
+  <text x="1720" y="930" class="text">Submit / Save Data</text>
+
+  <path d="M280 230 L280 280" class="line"/>
+  <path d="M280 370 L280 420" class="line"/>
+  <path d="M280 510 L280 570" class="line"/>
+
+  <path d="M430 650 L560 650" class="line"/><text x="470" y="635" class="yesno">1</text>
+  <path d="M430 665 L560 1090" class="line"/><text x="468" y="845" class="yesno">2</text>
+  <path d="M430 680 L560 1520" class="line"/><text x="468" y="1230" class="yesno">3</text>
+
+  <path d="M1080 740 L1170 920" class="line"/>
+  <path d="M1080 1160 L1170 960" class="line"/>
+  <path d="M1080 1540 L1170 1000" class="line"/>
+  <path d="M1600 940 L1700 940" class="line"/>
+</svg>

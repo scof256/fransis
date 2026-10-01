@@ -241,6 +241,9 @@ export default function DataCollectionForm() {
         reset();
         setCurrentStep(1);
         window.scrollTo(0, 0);
+      } else if (response.status === 401) {
+        alert("Your session has expired. Please sign in again before submitting.");
+        router.refresh();
       } else {
         alert("Failed to save data.");
       }

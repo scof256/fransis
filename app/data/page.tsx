@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { Download, ArrowUpDown, Search, ChevronDown, ChevronUp } from "lucide-react";
 
 export default function DataPage() {
@@ -99,29 +98,7 @@ export default function DataPage() {
 
   return (
     <>
-      {/* Top Navigation Anchor */}
-      <header className="bg-[#041329]/80 backdrop-blur-xl fixed top-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-gradient-to-b from-[#0d1c32] to-transparent">
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-full bg-surface-container-highest border border-outline-variant flex items-center justify-center overflow-hidden relative">
-            <Image 
-              alt="Investigator Profile" 
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxOSDZHHBauGNNDaEBIURYJ9amCeXap3bXVYdUNdZwSglucGm5S7OpwktYWBVeGAkMX6-3_FWix0tMA41iD_xN0taYSVIH4Fn6EnaX7k6ua4eD-XfXrwnPRBtxefVNKqPoennH2uuf1qqqp_07St0I6aG8X0m3vlMkv1PRXSk5JMRm48tzcD0dRQd2EGM5JyFB5F5d-sXweO-bYHYHHXs_v2d_Xice7hGtJHnjq5oTBcdRbGEXSVWox_t51ER2UAao48fQ4HEX1yoN"
-              fill
-              referrerPolicy="no-referrer"
-              className="object-cover"
-            />
-          </div>
-          <span className="text-lg font-black tracking-widest text-[#e7ecff] font-manrope">INVESTIGATOR</span>
-        </div>
-        <div className="flex items-center gap-4">
-          <Link href="/" className="text-cyan-400 hover:opacity-80 transition-opacity active:scale-95 duration-150 flex items-center gap-1">
-            <span className="material-symbols-outlined text-sm">home</span>
-            <span className="text-xs font-bold tracking-widest uppercase hidden sm:inline">Home</span>
-          </Link>
-        </div>
-      </header>
-
-      <main className="min-h-screen pt-24 pb-32 px-6 max-w-7xl mx-auto">
+      <main className="min-h-screen pt-24 pb-32 px-4 sm:px-6 max-w-7xl mx-auto">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-12 gap-6">
           <div>
             <h1 className="text-display-lg text-4xl md:text-5xl font-extrabold tracking-tighter text-primary leading-none mb-2">
@@ -174,7 +151,38 @@ export default function DataPage() {
 
             {/* Data Table */}
             <div className="bg-surface-container-lowest/50 rounded-2xl border border-white/5 overflow-hidden">
-              <div className="overflow-x-auto">
+              <div className="grid gap-3 p-3 md:hidden">
+                {filteredData.map((record) => (
+                  <article key={record.id} className="rounded-xl border border-white/10 bg-surface-container-low p-4">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <h2 className="truncate font-bold text-primary">{record.outletId}</h2>
+                        <p className="mt-1 truncate text-xs text-on-surface-variant">Interviewer {record.interviewerCode}</p>
+                      </div>
+                      <span className="shrink-0 rounded-full border border-secondary/30 bg-secondary-container/20 px-2.5 py-1 text-[10px] font-bold uppercase text-secondary">Scenario {record.scenario}</span>
+                    </div>
+                    <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
+                      <div><p className="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Location</p><p className="mt-1 text-primary">{record.district}, {record.county}</p></div>
+                      <div><p className="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Interview date</p><p className="mt-1 text-primary">{record.date} {record.time}</p></div>
+                    </div>
+                    <button type="button" onClick={() => setExpandedRecord(record.id === expandedRecord ? null : record.id)} aria-expanded={expandedRecord === record.id} className="mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-white/10 text-xs font-bold uppercase tracking-widest text-secondary">
+                      {expandedRecord === record.id ? <>Hide details <ChevronUp className="h-4 w-4" /></> : <>View details <ChevronDown className="h-4 w-4" /></>}
+                    </button>
+                    {expandedRecord === record.id && (
+                      <dl className="mt-4 grid gap-3 border-t border-white/10 pt-4">
+                        {Object.entries(record).filter(([key]) => !['id', 'outletId', 'interviewerCode', 'district', 'county', 'scenario', 'date', 'time', 'createdAt'].includes(key)).map(([key, value]) => (
+                          <div key={key} className="rounded-lg bg-surface-container-high p-3">
+                            <dt className="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">{formatKeyName(key)}</dt>
+                            <dd className="mt-1 break-words text-sm text-primary">{value === null || value === undefined || value === '' ? 'Not provided' : Array.isArray(value) ? value.join(', ') : String(value)}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    )}
+                  </article>
+                ))}
+                {filteredData.length === 0 && <p className="py-10 text-center text-on-surface-variant">No records match your search.</p>}
+              </div>
+              <div className="hidden overflow-x-auto md:block">
                 <table className="min-w-full divide-y divide-white/5">
                   <thead className="bg-surface-container-low">
                     <tr>

@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Download, ArrowUpDown, Search, ChevronDown, ChevronUp } from "lucide-react";
-import { formatCsvCell, getDataReportEntries, getRecordFieldTitle } from "@/lib/record-presentation";
+import { formatDataReportCsv, getDataReportEntries, getRecordFieldTitle } from "@/lib/record-presentation";
 
 const SUMMARY_FIELDS = new Set(['id', 'outletId', 'interviewerCode', 'district', 'county', 'scenario', 'date', 'time', 'createdAt']);
 
@@ -42,20 +42,7 @@ export default function DataPage() {
 
   const downloadCSV = () => {
     if (data.length === 0) return;
-    
-    const allKeys = new Set<string>();
-    data.forEach((item) => getDataReportEntries(item).forEach(([key]) => allKeys.add(key)));
-    const headers = Array.from(allKeys);
-    
-    const csvRows = [headers.map((header) => formatCsvCell(getRecordFieldTitle(header))).join(',')];
-    
-    data.forEach(row => {
-      const displayRow = Object.fromEntries(getDataReportEntries(row));
-      const values = headers.map((header) => formatCsvCell(displayRow[header]));
-      csvRows.push(values.join(','));
-    });
-    
-    const csvString = csvRows.join('\n');
+    const csvString = formatDataReportCsv(data);
     const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');

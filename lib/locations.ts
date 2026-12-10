@@ -24,7 +24,8 @@ export const locations = {
     "Busiro County East": [
       "Wakiso Sub-county",
       "Wakiso Town Council",
-      "Mende Sub-county"
+      "Mende Sub-county",
+      "Kyengera Town Council"
     ],
     "Busiro County North": [
       "Kakiri Sub-county",

@@ -4,7 +4,7 @@ import { Fragment, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { Check, ChevronDown, ChevronUp, Download, RotateCcw, Search, ShieldCheck, X } from 'lucide-react';
 import type { AppRole } from '@/lib/auth';
-import { formatCsvCell, getDataReportEntries, getRecordFieldTitle } from '@/lib/record-presentation';
+import { formatDataReportCsv, getDataReportEntries, getRecordFieldTitle } from '@/lib/record-presentation';
 
 type ReviewStatus = 'pending' | 'approved' | 'rejected';
 
@@ -123,10 +123,7 @@ export default function AdminDashboard({ initialRecords, role, canReview, curren
   };
 
   const exportCsv = () => {
-    const displayRecords = filteredRecords.map((record) => Object.fromEntries(getDataReportEntries(record)));
-    const headers = Array.from(new Set(displayRecords.flatMap((record) => Object.keys(record))));
-    const csv = [headers.map((header) => formatCsvCell(getRecordFieldTitle(header))).join(','),
-      ...displayRecords.map((record) => headers.map((header) => formatCsvCell(record[header])).join(','))].join('\n');
+    const csv = formatDataReportCsv(filteredRecords);
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
     const anchor = document.createElement('a');
     anchor.href = url;

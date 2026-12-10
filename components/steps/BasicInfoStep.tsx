@@ -109,6 +109,19 @@ export function BasicInfoStep() {
             {subCounties.map(sc => <option key={sc} value={sc} className="bg-surface-container-high">{sc}</option>)}
           </select>
         </div>
+
+        <div className="md:col-span-3 bg-surface-container-low p-6 rounded-xl border border-white/5 focus-within:border-secondary/50">
+          <label htmlFor="preciseLocationArea" className="block text-[10px] font-bold tracking-widest text-on-surface-variant mb-2 uppercase">
+            Precise location area
+          </label>
+          <input
+            id="preciseLocationArea"
+            type="text"
+            {...register("preciseLocationArea")}
+            className="w-full bg-transparent border-none p-0 text-lg font-bold text-primary placeholder:text-outline-variant focus:ring-0"
+            placeholder="e.g. trading centre or village"
+          />
+        </div>
       </div>
 
     </div>
